@@ -1,10 +1,8 @@
 const Router = require('express');
+const typeController = require('../controllers/typeController');
 const router = new Router();
-router.post('/', (req, res) => {
-  res.json({ message: 'POST запит успішний!' });
-});
 
-router.get('/', (req, res) => {
-  res.json({ message: 'GET запит — список пристроїв' });
-});
+router.post('/create', typeController.create);
+router.get('/getAll', typeController.getAll);
+
 module.exports = router;
